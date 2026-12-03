@@ -1,0 +1,326 @@
+[
+  {
+    "action": "stage-taxonomy",
+    "data": {
+      "version": "spring",
+      "settings": {
+        "accepted": [
+          "Solanum lycopersicum",
+          "Capsicum annuum"
+        ],
+        "synonyms": {
+          "Lycopersicon esculentum": "Solanum lycopersicum",
+          "Lycopersicon lycopersicum": "Lycopersicon esculentum"
+        }
+      }
+    },
+    "expect": {
+      "version": "spring"
+    }
+  },
+  {
+    "action": "activate-taxonomy",
+    "data": {
+      "version": "spring",
+      "starts": "2026-10-01"
+    },
+    "expect": {
+      "activation": 1
+    }
+  },
+  {
+    "action": "submit-accession",
+    "data": {
+      "key": "SOURCE-71",
+      "revision": 1,
+      "data": {
+        "name": "Solanum lycopersicum",
+        "accession": "TOM-118",
+        "origin": "Andes",
+        "viability": 88,
+        "conserved_on": "2023-04-11"
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "submit-accession",
+    "data": {
+      "key": "SOURCE-92",
+      "revision": 1,
+      "data": {
+        "name": "Lycopersicon esculentum",
+        "accession": "TOM-220",
+        "origin": "Portugal",
+        "viability": 76,
+        "conserved_on": "2024-09-09"
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "declare-loan-terms",
+    "data": {
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "circulation": true,
+        "stock": 90,
+        "groups": [
+          "research",
+          "breeding"
+        ],
+        "tested_through": "2026-10-27"
+      },
+      "key": "SOURCE-71"
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "declare-loan-terms",
+    "data": {
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "circulation": true,
+        "stock": 90,
+        "groups": [
+          "research",
+          "breeding"
+        ],
+        "tested_through": "2026-10-27"
+      },
+      "key": "SOURCE-92"
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "resolve-loan-name",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "name": "LYCOPERSICON lycopersicum",
+        "group": "research",
+        "quantity": 12
+      }
+    },
+    "expect": {
+      "total": 2,
+      "policy_version": "spring"
+    }
+  },
+  {
+    "action": "resolve-loan-name",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "name": "Capsicum unlisted",
+        "group": "research",
+        "quantity": 12
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "issue-loan-referral",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "name": "LYCOPERSICON lycopersicum",
+        "group": "research",
+        "quantity": 12
+      },
+      "key": "SOURCE-71",
+      "client": "dispatch",
+      "client_ref": "lookup-931"
+    },
+    "expect": {
+      "status": "issued",
+      "key": "SOURCE-71"
+    }
+  },
+  {
+    "action": "submit-accession",
+    "data": {
+      "key": "SOURCE-71",
+      "revision": 2,
+      "data": {
+        "name": "S.",
+        "accession": "TOM-118",
+        "origin": "Andes",
+        "viability": 88,
+        "conserved_on": "2023-04-11"
+      }
+    },
+    "expect": {
+      "admitted": false
+    }
+  },
+  {
+    "action": "get-accession",
+    "data": {
+      "key": "SOURCE-71"
+    },
+    "expect": {
+      "source": {
+        "active": true,
+        "checksum": "45a70217b1219a040d812cde988d203bcd3730a514bc363e6adc5c977860c17e",
+        "data": {
+          "name": "solanum lycopersicum",
+          "accession": "TOM-118",
+          "origin": "Andes",
+          "viability": 88,
+          "conserved_on": "2023-04-11"
+        },
+        "key": "SOURCE-71",
+        "revision": 1
+      }
+    }
+  },
+  {
+    "action": "stage-taxonomy",
+    "data": {
+      "version": "autumn",
+      "settings": {
+        "accepted": [
+          "Solanum lycopersicum",
+          "Capsicum annuum"
+        ],
+        "synonyms": {
+          "Lycopersicon esculentum": "Solanum lycopersicum",
+          "Lycopersicon lycopersicum": "Solanum lycopersicum"
+        }
+      }
+    },
+    "expect": {
+      "version": "autumn"
+    }
+  },
+  {
+    "action": "activate-taxonomy",
+    "data": {
+      "version": "autumn",
+      "starts": "2026-10-12"
+    },
+    "expect": {
+      "activation": 2
+    }
+  },
+  {
+    "action": "resolve-loan-name",
+    "data": {
+      "day": "2026-10-12",
+      "criteria": {
+        "name": "LYCOPERSICON lycopersicum",
+        "group": "research",
+        "quantity": 12
+      }
+    },
+    "expect": {
+      "total": 2,
+      "policy_version": "autumn"
+    }
+  },
+  {
+    "action": "declare-loan-terms",
+    "data": {
+      "key": "SOURCE-71",
+      "version": 2,
+      "starts": "2026-10-13",
+      "config": {
+        "circulation": false,
+        "stock": 90,
+        "groups": [
+          "research",
+          "breeding"
+        ],
+        "tested_through": "2026-10-27"
+      }
+    },
+    "expect": {
+      "control_version": 2
+    }
+  },
+  {
+    "action": "resolve-loan-name",
+    "data": {
+      "day": "2026-10-13",
+      "criteria": {
+        "name": "LYCOPERSICON lycopersicum",
+        "group": "research",
+        "quantity": 12
+      }
+    },
+    "expect": {
+      "total": 1
+    }
+  },
+  {
+    "action": "activate-taxonomy",
+    "data": {
+      "version": "spring",
+      "starts": "2026-10-14",
+      "reason": "rollback"
+    },
+    "expect": {
+      "activation": 3,
+      "version": "spring"
+    }
+  },
+  {
+    "action": "resolve-loan-name",
+    "data": {
+      "day": "2026-10-14",
+      "criteria": {
+        "name": "LYCOPERSICON lycopersicum",
+        "group": "research",
+        "quantity": 12
+      }
+    },
+    "expect": {
+      "total": 1,
+      "policy_version": "spring"
+    }
+  },
+  {
+    "action": "submit-accession",
+    "data": {
+      "key": "SOURCE-92",
+      "revision": 2,
+      "active": false,
+      "data": {}
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "resolve-loan-name",
+    "data": {
+      "day": "2026-10-14",
+      "criteria": {
+        "name": "LYCOPERSICON lycopersicum",
+        "group": "research",
+        "quantity": 12
+      }
+    },
+    "expect": {
+      "total": 0
+    }
+  },
+  {
+    "action": "loan-referral-history",
+    "data": {
+      "client": "dispatch",
+      "day": "2026-10-14"
+    }
+  }
+]

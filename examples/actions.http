@@ -1,0 +1,26 @@
+@base = http://127.0.0.1:19503
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/stage-taxonomy
+Content-Type: application/json
+
+{
+  "version": "spring",
+  "settings": {
+    "accepted": [
+      "Solanum lycopersicum",
+      "Capsicum annuum"
+    ],
+    "synonyms": {
+      "Lycopersicon esculentum": "Solanum lycopersicum",
+      "Lycopersicon lycopersicum": "Lycopersicon esculentum"
+    }
+  }
+}

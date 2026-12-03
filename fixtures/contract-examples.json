@@ -1,0 +1,97 @@
+{
+  "settings": {
+    "accepted": [
+      "Solanum lycopersicum",
+      "Capsicum annuum"
+    ],
+    "synonyms": {
+      "Lycopersicon esculentum": "Solanum lycopersicum",
+      "Lycopersicon lycopersicum": "Lycopersicon esculentum"
+    }
+  },
+  "next_settings": {
+    "accepted": [
+      "Solanum lycopersicum",
+      "Capsicum annuum"
+    ],
+    "synonyms": {
+      "Lycopersicon esculentum": "Solanum lycopersicum",
+      "Lycopersicon lycopersicum": "Solanum lycopersicum"
+    }
+  },
+  "record": {
+    "name": "Solanum lycopersicum",
+    "accession": "TOM-118",
+    "origin": "Andes",
+    "viability": 88,
+    "conserved_on": "2023-04-11"
+  },
+  "other_record": {
+    "name": "Lycopersicon esculentum",
+    "accession": "TOM-220",
+    "origin": "Portugal",
+    "viability": 76,
+    "conserved_on": "2024-09-09"
+  },
+  "dirty_record": {
+    "name": "S.",
+    "accession": "TOM-118",
+    "origin": "Andes",
+    "viability": 88,
+    "conserved_on": "2023-04-11"
+  },
+  "control": {
+    "circulation": true,
+    "stock": 90,
+    "groups": [
+      "research",
+      "breeding"
+    ],
+    "tested_through": "2026-10-27"
+  },
+  "block": {
+    "circulation": false,
+    "stock": 90,
+    "groups": [
+      "research",
+      "breeding"
+    ],
+    "tested_through": "2026-10-27"
+  },
+  "criteria": {
+    "name": "LYCOPERSICON lycopersicum",
+    "group": "research",
+    "quantity": 12
+  },
+  "query_failure": {
+    "name": "Capsicum unlisted",
+    "group": "research",
+    "quantity": 12
+  },
+  "delivery_option": {},
+  "result_field": "referral",
+  "actions": [
+    "stage-taxonomy",
+    "activate-taxonomy",
+    "taxonomy-policy",
+    "taxonomy-timeline",
+    "taxonomy-diff",
+    "submit-accession",
+    "get-accession",
+    "accession-revisions",
+    "accession-quarantine",
+    "declare-loan-terms",
+    "loan-terms",
+    "loan-term-history",
+    "loan-coverage",
+    "resolve-loan-name",
+    "explain-accession",
+    "compare-taxonomy-days",
+    "issue-loan-referral",
+    "loan-referral-status",
+    "revoke-loan-referral",
+    "loan-referral-history",
+    "stock-by-origin",
+    "preview-synonym"
+  ]
+}
