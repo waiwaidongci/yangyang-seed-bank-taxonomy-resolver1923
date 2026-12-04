@@ -1,5 +1,12 @@
 """Register seed bank taxonomy resolver business actions."""
-from . import taxonomy, accessions, loan_terms, name_resolution, loan_referrals
+from . import (
+    taxonomy,
+    accessions,
+    loan_terms,
+    name_resolution,
+    loan_referrals,
+    loan_batches,
+)
 
 
 def configure(db):
@@ -7,6 +14,7 @@ def configure(db):
     accessions.configure(db)
     loan_terms.configure(db)
     loan_referrals.configure(db)
+    loan_batches.configure(db)
 
 
 ACTIONS = {
@@ -32,5 +40,13 @@ ACTIONS = {
     "loan-referral-history": loan_referrals.history,
     "stock-by-origin": loan_terms.loan_stock_by_origin,
     "preview-synonym": name_resolution.synonym_preview,
+    "open-loan-batch": loan_batches.open_batch,
+    "loan-batch-plan": loan_batches.get_plan,
+    "replan-loan-batch": loan_batches.replan_batch,
+    "issue-batch-item": loan_batches.issue_item,
+    "revoke-batch-item": loan_batches.revoke_item,
+    "batch-referral": loan_batches.read_referral,
+    "batch-referral-history": loan_batches.batch_history,
 }
-REPLAY_ACTIONS = ('stage-taxonomy', 'activate-taxonomy', 'submit-accession', 'declare-loan-terms')
+REPLAY_ACTIONS = ('stage-taxonomy', 'activate-taxonomy', 'submit-accession',
+                  'declare-loan-terms', 'open-loan-batch')

@@ -24,3 +24,33 @@ Content-Type: application/json
     }
   }
 }
+
+###
+
+POST {{base}}/v1/actions/open-loan-batch
+Content-Type: application/json
+
+{
+  "batch_ref": "BATCH-2026-001",
+  "client": "breeding-lab",
+  "day": "2026-10-09",
+  "items": [
+    {
+      "item_ref": "item-1",
+      "criteria": {
+        "name": "Lycopersicon lycopersicum",
+        "group": "research",
+        "quantity": 15
+      }
+    },
+    {
+      "item_ref": "item-2",
+      "criteria": {
+        "name": "Lycopersicon lycopersicum",
+        "group": "research",
+        "quantity": 15
+      }
+    }
+  ]
+}
+
